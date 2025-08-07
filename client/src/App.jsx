@@ -23,7 +23,8 @@ function App() {
 
     const data = await res.json();
     setMessage(data.message);
-    setUploadedUrl(data.url);
+    const url = "http://localhost:3001/" + data.path;
+    setUploadedUrl(url);
   };
 
   return (
