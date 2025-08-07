@@ -18,7 +18,12 @@
           body: formData,
         });
         const data = await res.json();
-        alert("Subido: " + data.filename);
+        const responseCode = res.status;
+        if (responseCode === 200) {
+          alert("Subido: " + data.filename);
+        } else {
+          alert("Error: " + data.error);
+        }
       });
     </script>
   </body>
