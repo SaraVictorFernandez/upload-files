@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>Subir archivo</h1>
+    <form id="uploadForm">
+      <input type="file" name="file" />
+      <button type="submit">Subir</button>
+    </form>
+
+    <script>
+      const form = document.getElementById("uploadForm");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const res = await fetch("http://localhost:3001/upload", {
+          method: "POST",
+          body: formData,
+        });
+        const data = await res.json();
+        alert("Subido: " + data.filename);
+      });
+    </script>
+  </body>
+</html>
